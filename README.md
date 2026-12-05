@@ -1,10 +1,10 @@
-# CareerPilot AI 🚀
+# CareerPilot AI 
 
 ### AI-Powered Career Intelligence Platform
 
 CareerPilot AI is an intelligent career guidance platform designed to help students analyse their career readiness, identify skill gaps and prepare for placement opportunities.
 
-## 🎯 Project Objectives
+## Project Objectives
 
 - Resume Analysis
 - ATS Compatibility Analysis
@@ -14,7 +14,7 @@ CareerPilot AI is an intelligent career guidance platform designed to help stude
 - AI-Powered Mock Interviews
 - Interview Performance Tracking
 
-## 🛠️ Technologies
+## Technologies
 
 - Java
 - Spring Boot
@@ -24,12 +24,12 @@ CareerPilot AI is an intelligent career guidance platform designed to help stude
 - NLP
 - PostgreSQL
 
-## 📌 Development Status
+## Development Status
 
 Day 1 - Project Initialization.
 
 Currently working on requirement analysis and system design.
 
-## 👩‍💻 Developer
+## Developer
 
 Bhavana
