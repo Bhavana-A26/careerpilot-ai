@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import com.careerpilot.backend.model.Student;
 
 @RestController
 public class HelloController {
@@ -23,13 +24,13 @@ public Map<String, String> getStatus() {
     );
 }
 @PostMapping("/api/student")
-public Map<String, String> createStudent(@RequestBody Map<String, String> student) {
-
+//public Map<String, String> createStudent(@RequestBody Map<String, String> student)
+public Map<String, String> createStudent(@RequestBody Student student){
     return Map.of(
         "message", "Student details received successfully!",
-        "name", student.get("name"),
-        "college", student.get("college"),
-        "skill", student.get("skill")
+        "name", student.getName(),
+        "college", student.getCollege(),
+        "skill", student.getSkill()
     );
 }
 }
