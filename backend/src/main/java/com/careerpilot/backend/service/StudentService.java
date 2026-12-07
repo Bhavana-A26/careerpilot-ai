@@ -14,10 +14,29 @@ public class StudentService {
 
     public Student addStudent(Student student)
     {
-        students.add(student);
-        return student ;
+
+    if (student == null) {
+        throw new IllegalArgumentException("Student details cannot be empty");
     }
-    public List<Student> getAllStudents() {
+
+    if (student.getName() == null || student.getName().isBlank()) {
+        throw new IllegalArgumentException("Student name is required");
+    }
+
+    if (student.getCollege() == null || student.getCollege().isBlank()) {
+        throw new IllegalArgumentException("College name is required");
+    }
+
+    if (student.getSkill() == null || student.getSkill().isBlank()) {
+        throw new IllegalArgumentException("Skill is required");
+    }
+
+    students.add(student);
+    return student;
+    }
+
+    public List<Student> getAllStudents() 
+    {
     return students;
-}
+    }
 }

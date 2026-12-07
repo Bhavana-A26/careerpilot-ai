@@ -11,6 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 @RestController
 public class HelloController {
+    
+@Autowired
+private StudentService studentService;
 
     @GetMapping("/api/hello")
     public String sayHello() {
@@ -22,11 +25,15 @@ public Map<String, String> getStatus() {
     return Map.of(
         "project", "CareerPilot AI",
         "status", "Running",
-        "version", "1.0",
+        "version", "1.0"
+    );
+}
+@PostMapping("/api/student")
+public Student createStudent(@RequestBody Student student) {
+    return studentService.addStudent(student);
+}
 @GetMapping("/api/students")
 public List<Student> getAllStudents() {
     return studentService.getAllStudents();
 }
-@Autowired
-private StudentService studentService;
 }
