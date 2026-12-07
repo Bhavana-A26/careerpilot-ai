@@ -5,6 +5,9 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import com.careerpilot.backend.model.Student;
+import com.careerpilot.backend.service.StudentService;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 
 @RestController
 public class HelloController {
@@ -20,17 +23,10 @@ public Map<String, String> getStatus() {
         "project", "CareerPilot AI",
         "status", "Running",
         "version", "1.0",
-        "message", "Your career journey starts here!"
-    );
+@GetMapping("/api/students")
+public List<Student> getAllStudents() {
+    return studentService.getAllStudents();
 }
-@PostMapping("/api/student")
-//public Map<String, String> createStudent(@RequestBody Map<String, String> student)
-public Map<String, String> createStudent(@RequestBody Student student){
-    return Map.of(
-        "message", "Student details received successfully!",
-        "name", student.getName(),
-        "college", student.getCollege(),
-        "skill", student.getSkill()
-    );
-}
+@Autowired
+private StudentService studentService;
 }
