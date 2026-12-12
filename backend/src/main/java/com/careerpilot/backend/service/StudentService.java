@@ -40,4 +40,22 @@ public class StudentService {
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
     }
+    public Student getStudentById(Long id) {
+
+    return studentRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Student not found with ID: " + id));
+}
+public Student updateStudent(Long id, Student updatedStudent) {
+    Student existingStudent = getStudentById(id);
+
+    existingStudent.setName(updatedStudent.getName());
+    existingStudent.setCollege(updatedStudent.getCollege());
+    existingStudent.setSkill(updatedStudent.getSkill());
+
+    return studentRepository.save(existingStudent);
+}
+public void deleteStudent(Long id) {
+    Student student = getStudentById(id);
+    studentRepository.delete(student);
+}
 }

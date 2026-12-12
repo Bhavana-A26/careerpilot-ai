@@ -8,6 +8,10 @@ import com.careerpilot.backend.model.Student;
 import com.careerpilot.backend.service.StudentService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+
 
 @RestController
 public class HelloController {
@@ -35,5 +39,18 @@ public Student createStudent(@RequestBody Student student) {
 @GetMapping("/api/students")
 public List<Student> getAllStudents() {
     return studentService.getAllStudents();
+}
+@GetMapping("/api/student/{id}")
+public Student getStudentById(@PathVariable Long id) {
+    return studentService.getStudentById(id);
+}
+@PutMapping("/api/student/{id}")
+public Student updateStudent(@PathVariable Long id, @RequestBody Student student) {
+    return studentService.updateStudent(id, student);
+}
+@DeleteMapping("/api/student/{id}")
+public String deleteStudent(@PathVariable Long id) {
+    studentService.deleteStudent(id);
+    return "Student deleted successfully!";
 }
 }
