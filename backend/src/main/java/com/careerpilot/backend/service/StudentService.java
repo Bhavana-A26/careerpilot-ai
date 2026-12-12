@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.careerpilot.backend.model.Student;
 import com.careerpilot.backend.repository.StudentRepository;
+import com.careerpilot.backend.exception.ResourceNotFoundException;
 
 @Service
 public class StudentService {
@@ -41,12 +42,23 @@ public class StudentService {
         return studentRepository.findAll();
     }
     public Student getStudentById(Long id) {
-
     return studentRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Student not found with ID: " + id));
+        .orElseThrow(() -> new ResourceNotFoundException(
+            "Student not found with ID: " + id));
 }
 public Student updateStudent(Long id, Student updatedStudent) {
     Student existingStudent = getStudentById(id);
+    if (updatedStudent.getName() == null || updatedStudent.getName().isBlank()) {
+    throw new IllegalArgumentException("Student name is required");
+}
+
+if (updatedStudent.getCollege() == null || updatedStudent.getCollege().isBlank()) {
+    throw new IllegalArgumentException("College name is required");
+}
+
+if (updatedStudent.getSkill() == null || updatedStudent.getSkill().isBlank()) {
+    throw new IllegalArgumentException("Skill is required");
+}
 
     existingStudent.setName(updatedStudent.getName());
     existingStudent.setCollege(updatedStudent.getCollege());
