@@ -7,6 +7,10 @@ import org.springframework.stereotype.Service;
 import com.careerpilot.backend.model.Student;
 import com.careerpilot.backend.repository.StudentRepository;
 import com.careerpilot.backend.exception.ResourceNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @Service
 public class StudentService {
@@ -41,6 +45,12 @@ public class StudentService {
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
     }
+    public Page<Student> getStudentsWithPagination(int page, int size) {
+
+    Pageable pageable = PageRequest.of(page, size);
+
+    return studentRepository.findAll(pageable);
+}
     public Student getStudentById(Long id) {
     return studentRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException(
@@ -69,5 +79,10 @@ if (updatedStudent.getSkill() == null || updatedStudent.getSkill().isBlank()) {
 public void deleteStudent(Long id) {
     Student student = getStudentById(id);
     studentRepository.delete(student);
+}
+public List<Student> getStudentsSortedById() {
+    return studentRepository.findAll(
+        Sort.by(Sort.Direction.ASC, "id")
+    );
 }
 }
