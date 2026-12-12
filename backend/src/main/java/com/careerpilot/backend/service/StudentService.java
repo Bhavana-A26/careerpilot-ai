@@ -45,6 +45,9 @@ public class StudentService {
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
     }
+    public List<Student> searchStudentsBySkill(String skill) {
+    return studentRepository.findBySkill(skill);
+}
     public Page<Student> getStudentsWithPagination(int page, int size) {
 
     Pageable pageable = PageRequest.of(page, size);

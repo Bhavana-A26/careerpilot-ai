@@ -60,10 +60,20 @@ public class HelloController {
 
         return studentService.getStudentsWithPagination(page, size);
     }
+
+    // Sorting API
     @GetMapping("/api/students/sort")
-public List<Student> getStudentsSortedById() {
-    return studentService.getStudentsSortedById();
-}
+    public List<Student> getStudentsSortedById() {
+        return studentService.getStudentsSortedById();
+    }
+
+    // Search API
+    @GetMapping("/api/students/search")
+    public List<Student> searchStudentsBySkill(
+            @RequestParam String skill) {
+
+        return studentService.searchStudentsBySkill(skill);
+    }
 
     @PutMapping("/api/student/{id}")
     public Student updateStudent(@PathVariable Long id, @RequestBody Student student) {
